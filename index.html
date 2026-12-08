@@ -318,7 +318,8 @@
 
                 <div class="project-grid">
 
-                    
+
+                                      
 <!-- Interactive Project: Cantilever Beam -->
 <article class="project-card">
 
@@ -407,6 +408,125 @@
     </div>
 
 </article>
+
+
+<!-- Interactive Project 002: CFD Studio -->
+<article class="project-card">
+
+    <div class="project-visual"
+         style="background: linear-gradient(135deg, #081626, #164e63);">
+
+        <span>INTERACTIVE COMPUTATIONAL LAB · 002</span>
+
+        <svg viewBox="0 0 320 130"
+             width="100%"
+             role="img"
+             aria-label="Illustration of flow past a cylinder">
+
+            <defs>
+                <linearGradient id="lbm-flow">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="50%" stop-color="#5eead4"/>
+                    <stop offset="100%" stop-color="#a3e635"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Illustrative streamlines -->
+            <g fill="none"
+               stroke="url(#lbm-flow)"
+               stroke-width="1.6"
+               opacity="0.8">
+
+                <path d="M5 15 C100 15 180 15 315 15"/>
+                <path d="M5 30 C75 30 65 17 120 25 S240 35 315 30"/>
+                <path d="M5 45 C70 45 65 12 110 35 S220 60 315 40"/>
+                <path d="M5 55 C60 55 70 25 100 40 S180 80 315 55"/>
+                <path d="M5 75 C60 75 70 105 100 90 S180 50 315 75"/>
+                <path d="M5 85 C70 85 65 118 110 95 S220 70 315 90"/>
+                <path d="M5 100 C75 100 65 113 120 105 S240 95 315 100"/>
+                <path d="M5 115 C100 115 180 115 315 115"/>
+
+            </g>
+
+            <!-- Cylinder -->
+            <circle cx="90" cy="65" r="21"
+                    fill="#cbd5e1"
+                    stroke="#ffffff"
+                    stroke-width="2"/>
+
+            <!-- Illustrative wake structures -->
+            <g fill="none" stroke-width="2.5">
+                <ellipse cx="135" cy="53" rx="15" ry="9"
+                         stroke="#fb923c"
+                         transform="rotate(20 135 53)"/>
+
+                <ellipse cx="178" cy="78" rx="20" ry="11"
+                         stroke="#38bdf8"
+                         transform="rotate(-20 178 78)"/>
+
+                <ellipse cx="228" cy="50" rx="23" ry="12"
+                         stroke="#fb923c"
+                         transform="rotate(20 228 50)"/>
+
+                <ellipse cx="280" cy="78" rx="25" ry="13"
+                         stroke="#38bdf8"
+                         transform="rotate(-20 280 78)"/>
+            </g>
+
+        </svg>
+
+        <strong>CFD Studio</strong>
+
+    </div>
+
+    <div class="project-content">
+
+        <p class="project-category">
+            CFD · LATTICE BOLTZMANN · NUMERICAL METHODS
+        </p>
+
+        <h3>Interactive Lattice Boltzmann Flow Solver</h3>
+
+        <p>
+            A browser-based computational fluid dynamics
+            environment implementing the D2Q9 lattice
+            Boltzmann method with BGK collision and
+            bounce-back boundary conditions.
+        </p>
+
+        <p>
+            Modify the Reynolds number, inlet velocity and
+            cylinder geometry to investigate transient flow
+            evolution, wake dynamics, vorticity and pressure
+            distributions through live numerical computation.
+        </p>
+
+        <div class="tags">
+            <span>D2Q9 LBM</span>
+            <span>Navier–Stokes</span>
+            <span>Transient CFD</span>
+            <span>JavaScript</span>
+            <span>Numerical Solver</span>
+        </div>
+
+        <div class="project-links">
+
+            <a href="projects/cfd-studio.html">
+                Launch CFD Studio →
+            </a>
+
+            <a href="https://github.com/harishameed33/harishameed33.github.io/blob/main/projects/cfd-studio.html"
+               target="_blank" rel="noopener">
+                
+            </a>
+
+        </div>
+
+    </div>
+
+</article>
+
+                    
 
 
                     <!-- Project 1 -->
