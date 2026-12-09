@@ -31,7 +31,13 @@ const projects=[{
 
     phenomenon: 'Prescribed pitch and roll motion',
 
-    dualView: true,
+    publication: 'https://doi.org/10.1016/j.energy.2025.138212',
+
+publicationTitle: 'Coherent flow structures in the wake of a model floating wind turbine under pitch and roll motions',
+
+journal: 'Energy, Volume 335, 2025, Article 138212',
+
+dualView: true,
 
     cases: [
         {
@@ -291,12 +297,76 @@ function renderDualProject(p) {
         meta.append(m);
     });
 
-    details.append(meta);
-    card.append(details);
 
-    root.append(card);
+details.append(meta);
 
-    selectMotion('Pitch');
+// Related journal publication
+if (p.publication) {
+
+    const pub = el('div');
+
+    pub.style.cssText = `
+        margin-top:24px;
+        padding:20px;
+        background:#f4f7fa;
+        border-left:4px solid #087e8b;
+        border-radius:8px;
+    `;
+
+    const heading = el(
+        'div', 'eyebrow', 'Related Journal Publication'
+    );
+
+    const journal = el(
+        'p', '', p.journal || ''
+    );
+
+    journal.style.cssText = `
+        font-size:13px;
+        color:#64748b;
+    `;
+
+    const link = el(
+        'a', '',
+        p.publicationTitle || 'Read publication'
+    );
+
+    link.href = p.publication;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    link.style.cssText = `
+        font-size:17px;
+        font-weight:600;
+        line-height:1.5;
+        text-decoration:none;
+    `;
+
+    const read = el(
+        'a', '', 'Read full journal article ↗'
+    );
+
+    read.href = p.publication;
+    read.target = '_blank';
+    read.rel = 'noopener noreferrer';
+
+    read.style.cssText = `
+        display:block;
+        margin-top:12px;
+        font-size:14px;
+    `;
+
+    pub.append(heading, journal, link, read);
+
+    details.append(pub);
+}
+
+card.append(details);
+
+root.append(card);
+
+selectMotion('Pitch');
+
 }
 
 
