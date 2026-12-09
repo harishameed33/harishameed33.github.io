@@ -15,4 +15,15 @@ function chart(id,xmin,xmax,ymin,ymax,xlabel,ylabel){let c=$(id),g=c.getContext(
 function drawLoss(){let logs=history.flat().map(v=>Math.log10(Math.max(v,1e-15))),lo=logs.length?Math.floor(Math.min(...logs)): -3,hi=logs.length?Math.ceil(Math.max(...logs)):1;let {g,X,Y}=chart('loss',1,Math.max(2,history.length),lo,hi,'Epoch','log10(MSE)');['#087e8b','#d97706'].forEach((c,j)=>{g.strokeStyle=c;g.lineWidth=2;g.beginPath();history.forEach((v,i)=>{let x=X(i+1),y=Y(Math.log10(Math.max(v[j],1e-15)));i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()})}function drawParity(p){let a=p.flat(),lo=a.length?Math.min(...a):0,hi=a.length?Math.max(...a):1;let {g,X,Y}=chart('parity',lo,hi,lo,hi,'Reference','Prediction');g.strokeStyle='#64748b';g.setLineDash([5,4]);g.beginPath();g.moveTo(X(lo),Y(lo));g.lineTo(X(hi),Y(hi));g.stroke();g.setLineDash([]);g.fillStyle='#087e8b99';p.forEach(([x,y])=>{g.beginPath();g.arc(X(x),Y(y),3,0,7);g.fill()})}
 function buildPredictors(){let root=$('predictors');root.replaceChildren();model.features.forEach((j,i)=>{let div=document.createElement('div'),lab=document.createElement('label'),inp=document.createElement('input');lab.textContent=headers[j];lab.htmlFor='p'+i;inp.id='p'+i;inp.type='number';inp.step='any';inp.value=fmt(model.mean[j]);div.append(lab,inp);root.append(div)});$('predict').disabled=false;predict()}function predict(){if(!model)return;let {features,mean,sd,net,target,min,max}=model,x=features.map((_,i)=>$('p'+i).valueAsNumber);if(x.some(v=>!Number.isFinite(v))){$('warning').textContent='Enter valid numeric inputs.';return}let out=forward(net,x.map((v,i)=>(v-mean[features[i]])/sd[features[i]])).at(-1)[0]*sd[target]+mean[target];$('pred').textContent=fmt(out);let ref=kind&&target===headers.length-1&&x.every(v=>v>0)?reference(kind,x):NaN;$('ref').textContent=fmt(ref);$('err').textContent=fmt(Math.abs(out-ref));let outside=x.some((v,i)=>v<min[i]||v>max[i]);$('warning').textContent=outside?'Warning: outside training input range. Extrapolation may be unreliable.':'Inputs are within individual training ranges; accuracy is not guaranteed.'}
 $('generate').onclick=generate;$('download').onclick=download;$('train').onclick=train;$('stop').onclick=()=>halt=true;$('predict').onclick=predict;['target','layers','neurons'].forEach(id=>$(id).onchange=()=>{history=[];resetOutputs();status('Configuration changed. Retrain the model.')});generate();
-</script></body></html>
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "58f547c30c9146c0932a5fd0d081ebb3"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+
+</body></html>
