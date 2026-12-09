@@ -8,8 +8,612 @@
 // ADD FUTURE PROJECTS HERE. Each entry can contain any number of MP4 cases.
 const projects=[{
  id:'G001',title:'OC4 Semi-Submersible Floater Dynamics',category:'Hydrodynamics',tags:'OFFSHORE WIND · HYDRODYNAMICS · FLOATING STRUCTURES',description:'Computational visualization of the motion of an OC4 semi-submersible floating platform. Explore the three available simulation recordings using the case selector.',method:'Computational modelling',system:'OC4 semi-submersible floater',phenomenon:'Floating platform motion',publication:'https://scholar.google.com/scholar?q=Hydrodynamic+Response+of+Semi-Submersible+FOWT+Floaters+A+Numerical+Investigation+of+Wave+and+Mooring+Parameter+Dependencies',cases:[{label:'Case 01',file:'assets/gallery/oc4-floater/case-01.mp4'},{label:'Case 02',file:'assets/gallery/oc4-floater/case-02.mp4'},{label:'Case 03',file:'assets/gallery/oc4-floater/case-03.mp4'}]
-}];
+
+},
+{
+    id: 'G002',
+
+    title: 'MoWiTO Wind Turbine — Pitch and Roll Dynamics',
+
+    category: 'Wind Energy',
+
+    tags: 'WIND ENERGY · CFD · MOVING BOUNDARIES',
+
+    description:
+        'Computational visualization of prescribed pitch and roll ' +
+        'motions of the MoWiTO model wind turbine, illustrating ' +
+        'moving-boundary configurations relevant to floating ' +
+        'offshore wind turbine aerodynamics.',
+
+    method: 'Moving-boundary computational modelling',
+
+    system: 'MoWiTO model wind turbine',
+
+    phenomenon: 'Prescribed pitch and roll motion',
+
+    dualView: true,
+
+    cases: [
+        {
+            label: 'Pitch — 3D',
+            file: 'assets/gallery/mowito/Pitch_3D.mp4'
+        },
+        {
+            label: 'Pitch — Side',
+            file: 'assets/gallery/mowito/Pitch_side.mp4'
+        },
+        {
+            label: 'Roll — 3D',
+            file: 'assets/gallery/mowito/Roll_3D.mp4'
+        },
+        {
+            label: 'Roll — Side',
+            file: 'assets/gallery/mowito/Roll_side.mp4'
+        }
+    ]
+}
+];
+
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};const root=document.getElementById('projects'),filters=document.getElementById('filters');let active='All projects';
-function render(){root.replaceChildren();const shown=projects.filter(p=>active==='All projects'||p.category===active);document.getElementById('count').textContent=`${shown.length} project${shown.length===1?'':'s'} · ${shown.reduce((n,p)=>n+p.cases.length,0)} simulation recordings`;for(const p of shown){const card=el('article','project'),head=el('div','project-header');head.append(el('div','eyebrow',p.id+' · '+p.tags),el('h2','',p.title),el('p','',p.description));card.append(head);const player=el('div','player'),v=el('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.setAttribute('controlsList','nodownload');v.setAttribute('disablePictureInPicture','');v.addEventListener('contextmenu',e=>e.preventDefault());const missing=el('div','missing');missing.hidden=true;player.append(v,missing);card.append(player);const cases=el('div','cases'),tools=el('div','playtools'),label=el('label','','Playback speed '),speed=el('select');for(const n of [.25,.5,1,1.5,2]){const o=el('option','',n+'×');o.value=n;o.selected=n===1;speed.append(o)}label.append(speed);speed.onchange=()=>v.playbackRate=+speed.value;const loop=el('label'),check=el('input');check.type='checkbox';check.onchange=()=>v.loop=check.checked;loop.append(check,document.createTextNode(' Loop video'));const status=el('span','','');status.setAttribute('aria-live','polite');tools.append(label,loop,status);let current=0;function select(i){current=i;v.pause();missing.hidden=true;status.textContent=p.cases[i].label;v.src=p.cases[i].file;v.playbackRate=+speed.value;v.load();[...cases.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))}v.addEventListener('error',()=>{missing.replaceChildren(el('strong','','Video not available yet'),el('small','','Expected file: '+p.cases[current].file));missing.hidden=false;status.textContent='Video unavailable'});v.addEventListener('loadedmetadata',()=>{missing.hidden=true;status.textContent=p.cases[current].label+' · '+Math.round(v.duration)+' s'});p.cases.forEach((s,i)=>{const b=el('button','',s.label);b.type='button';b.onclick=()=>select(i);cases.append(b)});card.append(cases,tools);const details=el('div','details'),meta=el('div','meta');for(const [k,val] of [['Methodology',p.method],['System',p.system],['Physical phenomenon',p.phenomenon]]){const m=el('div');m.append(el('small','',k),el('strong','',val));meta.append(m)}details.append(el('h2','','Technical overview'),meta);if(p.publication){const a=el('a','','Related research — Google Scholar ↗');a.href=p.publication;a.target='_blank';a.rel='noopener noreferrer';details.append(a)}card.append(details);root.append(card);select(0)}}
-for(const name of ['All projects',...new Set(projects.map(p=>p.category))]){const b=el('button','',name);b.type='button';b.setAttribute('aria-pressed',String(name===active));b.onclick=()=>{active=name;[...filters.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()};filters.append(b)}document.getElementById('year').textContent=new Date().getFullYear();render();
-</script></body></html>
+
+// Dual-view player for motion comparison
+function renderDualProject(p) {
+
+    const card = el('article', 'project');
+
+    const head = el('div', 'project-header');
+
+    head.append(
+        el('div', 'eyebrow', p.id + ' · ' + p.tags),
+        el('h2', '', p.title),
+        el('p', '', p.description)
+    );
+
+    card.append(head);
+
+    // Motion selection buttons
+    const cases = el('div', 'cases');
+
+    const pitchBtn = el('button', '', 'Pitch motion');
+    const rollBtn = el('button', '', 'Roll motion');
+
+    pitchBtn.type = 'button';
+    rollBtn.type = 'button';
+
+    cases.append(pitchBtn, rollBtn);
+    card.append(cases);
+
+    // Responsive dual-video layout
+    const grid = el('div');
+
+    grid.style.cssText = `
+        display:grid;
+        grid-template-columns:repeat(
+            auto-fit,minmax(min(100%,300px),1fr)
+        );
+        gap:12px;
+        padding:18px;
+        background:#0b1729;
+    `;
+
+    const videos = [];
+
+    ['3D Perspective', 'Side View'].forEach(view => {
+
+        const panel = el('div');
+
+        const heading = el('div', '', view);
+
+        heading.style.cssText = `
+            color:#5eead4;
+            font-weight:600;
+            font-size:13px;
+            padding:8px 0;
+        `;
+
+        const player = el('div', 'player');
+        const video = el('video');
+
+        video.controls = true;
+        video.preload = 'metadata';
+        video.playsInline = true;
+
+        video.setAttribute(
+            'controlsList', 'nodownload'
+        );
+
+        video.setAttribute(
+            'disablePictureInPicture', ''
+        );
+
+        video.addEventListener(
+            'contextmenu',
+            e => e.preventDefault()
+        );
+
+        player.append(video);
+        panel.append(heading, player);
+        grid.append(panel);
+
+        videos.push(video);
+    });
+
+    card.append(grid);
+
+    // Shared playback controls
+    const tools = el('div', 'playtools');
+    const controls = el('div', 'cases');
+
+    const playBtn = el('button', '', '▶ Play both');
+    const pauseBtn = el('button', '', 'Pause both');
+    const resetBtn = el('button', '', 'Restart');
+
+    [playBtn, pauseBtn, resetBtn].forEach(b => {
+        b.type = 'button';
+        controls.append(b);
+    });
+
+    const status = el('span', '', '');
+
+    status.setAttribute('aria-live', 'polite');
+
+    playBtn.onclick = async () => {
+
+        status.textContent = '';
+
+        const results = await Promise.allSettled(
+            videos.map(v => v.play())
+        );
+
+        if (results.some(r => r.status === 'rejected')) {
+            videos.forEach(v => v.pause());
+            status.textContent =
+                'Playback unavailable. Check video files.';
+        }
+    };
+
+    pauseBtn.onclick = () => {
+        videos.forEach(v => v.pause());
+    };
+
+    resetBtn.onclick = () => {
+        videos.forEach(v => {
+            v.pause();
+            v.currentTime = 0;
+        });
+    };
+
+    card.append(controls);
+
+    // Playback speed
+    const speedLabel = el(
+        'label', '', 'Playback speed '
+    );
+
+    const speed = el('select');
+
+    [0.25, 0.5, 1, 1.5, 2].forEach(n => {
+
+        const option = el('option', '', n + '×');
+
+        option.value = n;
+        option.selected = n === 1;
+
+        speed.append(option);
+    });
+
+    speed.onchange = () => {
+        videos.forEach(v => {
+            v.playbackRate = Number(speed.value);
+        });
+    };
+
+    speedLabel.append(speed);
+
+    // Loop controls
+    const loopLabel = el('label');
+    const loop = el('input');
+
+    loop.type = 'checkbox';
+
+    loop.onchange = () => {
+        videos.forEach(v => v.loop = loop.checked);
+    };
+
+    loopLabel.append(
+        loop,
+        document.createTextNode(' Loop videos')
+    );
+
+    tools.append(speedLabel, loopLabel, status);
+    card.append(tools);
+
+    // Switch between pitch and roll recordings
+    function selectMotion(motion) {
+
+        const offset = motion === 'Pitch' ? 0 : 2;
+
+        status.textContent = '';
+
+        videos.forEach((video, i) => {
+
+            video.pause();
+            video.src = p.cases[offset + i].file;
+            video.load();
+            video.playbackRate = Number(speed.value);
+        });
+
+        pitchBtn.setAttribute(
+            'aria-pressed',
+            String(motion === 'Pitch')
+        );
+
+        rollBtn.setAttribute(
+            'aria-pressed',
+            String(motion === 'Roll')
+        );
+    }
+
+    pitchBtn.onclick = () => selectMotion('Pitch');
+    rollBtn.onclick = () => selectMotion('Roll');
+
+    // Scientific description
+    const details = el('div', 'details');
+
+    details.append(
+        el('h2', '', 'Technical overview'),
+
+        el('p', '',
+            'Pitch motion represents rotation about the ' +
+            'transverse axis, while roll motion represents ' +
+            'rotation about the longitudinal axis. These ' +
+            'prescribed motions provide a computational ' +
+            'framework for investigating motion-induced ' +
+            'unsteady aerodynamic effects.'
+        )
+    );
+
+    const meta = el('div', 'meta');
+
+    [
+        ['Methodology', p.method],
+        ['System', p.system],
+        ['Physical phenomenon', p.phenomenon]
+    ].forEach(([key, value]) => {
+
+        const m = el('div');
+
+        m.append(
+            el('small', '', key),
+            el('strong', '', value)
+        );
+
+        meta.append(m);
+    });
+
+    details.append(meta);
+    card.append(details);
+
+    root.append(card);
+
+    selectMotion('Pitch');
+}
+
+
+function render() {
+
+    root.replaceChildren();
+
+    const shown = projects.filter(
+        p => active === 'All projects' || p.category === active
+    );
+
+    document.getElementById('count').textContent =
+        `${shown.length} project${shown.length === 1 ? '' : 's'} · ` +
+        `${shown.reduce((n, p) => n + p.cases.length, 0)} simulation recordings`;
+
+    for (const p of shown) {
+
+        // ==========================================
+        // DUAL-VIDEO PROJECTS (MoWiTO)
+        // ==========================================
+
+        if (p.dualView) {
+            renderDualProject(p);
+            continue;
+        }
+
+        // ==========================================
+        // STANDARD SINGLE-VIDEO PROJECTS (OC4)
+        // ==========================================
+
+        const card = el('article', 'project');
+        const head = el('div', 'project-header');
+
+        head.append(
+            el('div', 'eyebrow', p.id + ' · ' + p.tags),
+            el('h2', '', p.title),
+            el('p', '', p.description)
+        );
+
+        card.append(head);
+
+        // ==========================================
+        // VIDEO PLAYER
+        // ==========================================
+
+        const player = el('div', 'player');
+        const v = el('video');
+
+        v.controls = true;
+        v.preload = 'metadata';
+        v.playsInline = true;
+
+        v.setAttribute('controlsList', 'nodownload');
+        v.setAttribute('disablePictureInPicture', '');
+
+        v.addEventListener(
+            'contextmenu',
+            e => e.preventDefault()
+        );
+
+        const missing = el('div', 'missing');
+        missing.hidden = true;
+
+        player.append(v, missing);
+        card.append(player);
+
+        // ==========================================
+        // CASE SELECTION AND PLAYBACK CONTROLS
+        // ==========================================
+
+        const cases = el('div', 'cases');
+        const tools = el('div', 'playtools');
+
+        const label = el(
+            'label', '', 'Playback speed '
+        );
+
+        const speed = el('select');
+
+        for (const n of [0.25, 0.5, 1, 1.5, 2]) {
+
+            const o = el('option', '', n + '×');
+
+            o.value = n;
+            o.selected = n === 1;
+
+            speed.append(o);
+        }
+
+        label.append(speed);
+
+        speed.onchange = () => {
+            v.playbackRate = Number(speed.value);
+        };
+
+        // Loop video
+
+        const loop = el('label');
+        const check = el('input');
+
+        check.type = 'checkbox';
+
+        check.onchange = () => {
+            v.loop = check.checked;
+        };
+
+        loop.append(
+            check,
+            document.createTextNode(' Loop video')
+        );
+
+        // Video status
+
+        const status = el('span', '', '');
+
+        status.setAttribute('aria-live', 'polite');
+
+        tools.append(label, loop, status);
+
+        let current = 0;
+
+        // ==========================================
+        // SELECT SIMULATION CASE
+        // ==========================================
+
+        function select(i) {
+
+            current = i;
+
+            v.pause();
+
+            missing.hidden = true;
+
+            status.textContent = p.cases[i].label;
+
+            v.src = p.cases[i].file;
+
+            v.load();
+
+            v.playbackRate = Number(speed.value);
+
+            [...cases.children].forEach((b, j) => {
+
+                b.setAttribute(
+                    'aria-pressed',
+                    String(j === i)
+                );
+
+            });
+        }
+
+        // ==========================================
+        // VIDEO ERROR HANDLING
+        // ==========================================
+
+        v.addEventListener('error', () => {
+
+            missing.replaceChildren(
+
+                el(
+                    'strong',
+                    '',
+                    'Video not available yet'
+                ),
+
+                el(
+                    'small',
+                    '',
+                    'Expected file: ' +
+                    p.cases[current].file
+                )
+            );
+
+            missing.hidden = false;
+
+            status.textContent = 'Video unavailable';
+        });
+
+        v.addEventListener('loadedmetadata', () => {
+
+            missing.hidden = true;
+
+            status.textContent =
+                p.cases[current].label +
+                ' · ' +
+                Math.round(v.duration) +
+                ' s';
+
+            v.playbackRate = Number(speed.value);
+        });
+
+        // ==========================================
+        // GENERATE CASE BUTTONS
+        // ==========================================
+
+        p.cases.forEach((s, i) => {
+
+            const b = el('button', '', s.label);
+
+            b.type = 'button';
+
+            b.onclick = () => select(i);
+
+            cases.append(b);
+
+        });
+
+        card.append(cases, tools);
+
+        // ==========================================
+        // TECHNICAL PROJECT INFORMATION
+        // ==========================================
+
+        const details = el('div', 'details');
+        const meta = el('div', 'meta');
+
+        for (const [k, val] of [
+
+            ['Methodology', p.method],
+            ['System', p.system],
+            ['Physical phenomenon', p.phenomenon]
+
+        ]) {
+
+            const m = el('div');
+
+            m.append(
+                el('small', '', k),
+                el('strong', '', val)
+            );
+
+            meta.append(m);
+        }
+
+        details.append(
+            el('h2', '', 'Technical overview'),
+            meta
+        );
+
+        // Related publication
+
+        if (p.publication) {
+
+            const a = el(
+                'a',
+                '',
+                'Related research — Google Scholar ↗'
+            );
+
+            a.href = p.publication;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+
+            details.append(a);
+        }
+
+        card.append(details);
+
+        root.append(card);
+
+        select(0);
+    }
+}
+
+
+// ==============================================
+// PROJECT CATEGORY FILTERS
+// ==============================================
+
+for (
+    const name of [
+        'All projects',
+        ...new Set(projects.map(p => p.category))
+    ]
+) {
+
+    const b = el('button', '', name);
+
+    b.type = 'button';
+
+    b.setAttribute(
+        'aria-pressed',
+        String(name === active)
+    );
+
+    b.onclick = () => {
+
+        active = name;
+
+        [...filters.children].forEach(x => {
+
+            x.setAttribute(
+                'aria-pressed',
+                String(x === b)
+            );
+
+        });
+
+        render();
+    };
+
+    filters.append(b);
+}
+
+
+// ==============================================
+// INITIALIZE GALLERY
+// ==============================================
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+render();
+
+</script>
+
+</body>
+
+</html>
+
