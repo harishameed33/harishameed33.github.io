@@ -38,4 +38,14 @@ iteration,tU_over_D,Fx_lattice,Fy_lattice,Cd,Cl
 function labels(){for(const id of ['re','vel','diam','speed'])$(id+'Val').textContent=$(id).value;}
 function reset(){init(+$('re').value,+$('vel').value,+$('diam').value);running=true;$('run').textContent='Pause';$('warning').textContent=tau<.53?'Low relaxation time: stability may be limited.':'';render();plot();forcePlots();}
 for(const id of ['re','vel','diam','speed'])$(id).addEventListener('input',labels);$('reset').onclick=reset;$('run').onclick=()=>{if(failed)return;running=!running;$('run').textContent=running?'Pause':'Resume'};$('mode').onchange=render;labels();reset();function loop(){if(running){for(let j=0;j<+$('speed').value&&!failed;j++)step();render();if(!failed){history.push([iteration,uy[(CY+Math.round(D/4))*NX+CX+2*D]]);if(history.length>600)history.shift();plot();forcePlots();}}requestAnimationFrame(loop)}requestAnimationFrame(loop);
-</script></body></html>
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "58f547c30c9146c0932a5fd0d081ebb3"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+</body></html>
