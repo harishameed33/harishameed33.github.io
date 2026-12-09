@@ -931,3 +931,153 @@ img {
     }
 
 }
+
+
+/* =========================================
+   COMPACT ENGINEERING SHOWCASE
+   ========================================= */
+
+.engineering-showcase {
+    padding: 40px 0;
+    background: #ffffff;
+}
+
+.engineering-showcase .section-label {
+    margin-bottom: 6px;
+}
+
+.engineering-showcase .section-title {
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.showcase-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+    padding: 20px 16px;
+
+    background: #ffffff;
+    border: 1px solid #dce4ed;
+    border-radius: 10px;
+
+    color: #0b1729;
+    text-decoration: none;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.showcase-card:hover {
+    transform: translateY(-4px);
+    border-color: #087e8b;
+    background: #f8fcfc;
+
+    box-shadow: 0 8px 24px rgba(8, 126, 139, 0.10);
+}
+
+.showcase-card:focus-visible {
+    outline: 3px solid #087e8b;
+    outline-offset: 3px;
+}
+
+.showcase-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    background: #e8f4f4;
+    color: #087e8b;
+}
+
+.showcase-icon svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+}
+
+.showcase-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.showcase-text h3 {
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: #0b1729;
+}
+
+.showcase-text p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #64748b;
+    margin: 0;
+}
+
+.showcase-arrow {
+    font-size: 19px;
+    color: #087e8b;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.showcase-card:hover .showcase-arrow {
+    transform: translate(2px, -2px);
+}
+
+/* Tablet and mobile layout */
+
+@media (max-width: 900px) {
+
+    .showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .showcase-card {
+        padding: 16px;
+    }
+
+    .engineering-showcase {
+        padding: 28px 0;
+    }
+
+    .engineering-showcase .section-title {
+        font-size: 23px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .showcase-card,
+    .showcase-arrow {
+        transition: none;
+    }
+
+    .showcase-card:hover {
+        transform: none;
+    }
+
+}
+
