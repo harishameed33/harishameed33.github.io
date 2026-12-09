@@ -30,4 +30,14 @@ $('scale').textContent='Deformation display scale: '+fmt(scale,3)+' × true geom
 const warnings=[];if(L/h<10)warnings.push('Slenderness L/h < 10: shear deformation may be significant.');if(r.d/L>0.05)warnings.push('Tip deflection exceeds 5% of span: small-deflection theory may be unreliable.');$('warning').hidden=!warnings.length;$('warning').textContent=warnings.join(' ');
 const plot=(left,title,fn,max,unit)=>{const X=left+55,Y=45,w=245,ht=145;const points=Array.from({length:81},(_,i)=>`${i?'L':'M'} ${X+w*i/80} ${Y+ht*(1-(max?fn(L*i/80)/max:0))}`).join(' ');return `<text x="${left+160}" y="20" text-anchor="middle" font-weight="600">${title}</text><path d="M${X} ${Y} V${Y+ht} H${X+w}" fill="none" stroke="#94a3b8"/><path d="M${X} ${Y} H${X+w}" stroke="#dce4ed" stroke-dasharray="4 4"/><text x="${X-7}" y="${Y+4}" text-anchor="end" font-size="10">${fmt(max,2)}</text><text x="${X-7}" y="${Y+ht+4}" text-anchor="end">0</text><path d="${points}" stroke="#087e8b" stroke-width="3" fill="none"/><text x="${X}" y="${Y+ht+20}">0</text><text x="${X+w}" y="${Y+ht+20}" text-anchor="end">${fmt(L)} m</text><text x="${X+w/2}" y="235" text-anchor="middle">${unit}</text>`};$('plots').innerHTML=plot(0,'Moment magnitude',x=>r.m(x)/1000,P*L/1000,'|M| [kN·m]')+plot(350,'Downward displacement',x=>r.v(x)*1000,r.d*1000,'v [mm]');}
 ids.forEach(id=>$(id).addEventListener('input',update));$('reset').addEventListener('click',()=>{ids.forEach((id,i)=>$(id).value=defaults[i]);update()});const ref=solve(200e9,1,.04,.06,500);$('check').textContent=(Math.abs(ref.d*1000-1.1574074074)<1e-8&&Math.abs(ref.s/1e6-20.8333333333)<1e-8&&Math.abs(ref.k/1000-432)<1e-8)?'Analytical regression check: PASS.':'Analytical regression check: FAIL.';update();
-</script></body></html>
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "58f547c30c9146c0932a5fd0d081ebb3"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+</body></html>
