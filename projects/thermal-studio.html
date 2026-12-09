@@ -36,4 +36,14 @@ $('field').addEventListener('pointermove',e=>{if(!result||!view)return;const c=$
 $('export').onclick=()=>{if(!result)return;const r=result,lines=['node,x_m,y_m,T_C',...r.xy.map(([x,y],i)=>[i,x,y,r.T[i]].join(','))];const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='thermal-studio-nodal-temperature.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('material').onchange=()=>{if($('material').value!=='custom')$('k').value=$('material').value;};$('k').oninput=()=>{$('material').value='custom';};$('preset').onchange=preset;$('solve').onclick=solve;names.forEach((_,i)=>$('type'+i).onchange=sync);['showmesh','showiso','showflux'].forEach(id=>$(id).onchange=draw);preset();
 }
-</script></body></html>
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "58f547c30c9146c0932a5fd0d081ebb3"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+</body></html>
