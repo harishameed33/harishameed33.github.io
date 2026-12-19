@@ -29,6 +29,21 @@
     <link rel="stylesheet" href="style.css?v=3">
 
 
+    <style>
+        .hero h2 { margin-bottom: 10px; }
+        .hero .affiliation { margin: 0 0 24px; color: #c2d4e7; font-size: 16px; }
+        .affiliation span { display: inline-block; }
+        @media (max-width: 520px) {
+            .affiliation span { display: block; }
+            .affiliation span .separator { display: none; }
+        }
+        .affiliation a, .site-footer .cimnor { color: var(--primary-light); }
+        .affiliation a, .initiative-link { font-weight: 600; }
+        .site-footer .cimnor { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; }
+        .cimnor img { width: 96px; height: auto; border-radius: 4px; background: white; }
+        a[href="https://cimnor.org/"]:hover { text-decoration: underline; text-underline-offset: 3px; }
+    </style>
+
 <!-- Professional Identity Structured Data -->
 
 <script type="application/ld+json">
@@ -156,6 +171,11 @@
                     <h1>Haris Hameed Mian</h1>
 
                     <h2>Mechanical Engineer | CFD, FEA &amp; Scientific AI</h2>
+
+                    <p class="affiliation">
+                        <span>Founder of <a href="https://cimnor.org/" target="_blank" rel="noopener noreferrer">CiMNor <small aria-hidden="true">↗</small></a></span>
+                        <span><span class="separator">· </span>Independent Research Initiative</span>
+                    </p>
 
                     <p class="hero-description">
                         Integrating engineering physics, computational mechanics
@@ -437,6 +457,13 @@
                         artificial intelligence, with particular emphasis on
                         simulation-driven decision-making and intelligent
                         engineering systems.
+                    </p>
+
+                    <p>
+                        I also founded <a href="https://cimnor.org/" target="_blank" rel="noopener noreferrer" class="initiative-link">CiMNor</a>,
+                        an independent research initiative based in Norway, where I pursue
+                        research in computational mechanics, scientific machine learning
+                        and data-driven modelling of complex physical systems.
                     </p>
 
                 </div>
@@ -1720,6 +1747,12 @@
             <p>
                 Engineering Physics · Computational Mechanics · Scientific AI
             </p>
+
+            <a href="https://cimnor.org/" target="_blank" rel="noopener noreferrer" class="cimnor">
+                <img src="https://cimnor.org/assets/cimnorlogo.jpg" alt="CiMNor"
+                     width="579" height="357" loading="lazy" referrerpolicy="no-referrer">
+                cimnor.org <span aria-hidden="true">↗</span>
+            </a>
 
         </div>
     </footer>
